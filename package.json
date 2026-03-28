@@ -6,6 +6,7 @@
   "scripts": {
     "lint:js": "node --check src/shared.js && node --check src/youtube.js && node --check src/ui.js && node --check src/content.js",
     "build": "web-ext build --overwrite-dest",
+    "package:xpi": "npm run build && node scripts/package-xpi.mjs",
     "run:firefox": "web-ext run",
     "sign:unlisted": "web-ext sign --channel=unlisted"
   },
