@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Watch Later Sorter",
+  "version": "0.1.0",
+  "description": "Drag videos from Watch Later into your playlists and remove them from Watch Later.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/shared.js",
+        "src/youtube.js",
+        "src/ui.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "watch-later-sorter@example.local",
+      "strict_min_version": "121.0"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "youtube-watch-later-sorter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Firefox extension for sorting YouTube Watch Later into playlists.",
+  "scripts": {
+    "lint:js": "node --check src/shared.js && node --check src/youtube.js && node --check src/ui.js && node --check src/content.js",
+    "build": "web-ext build --overwrite-dest",
+    "run:firefox": "web-ext run",
+    "sign:unlisted": "web-ext sign --channel=unlisted"
+  },
+  "devDependencies": {
+    "web-ext": "^8.9.0"
+  }
+}

@@ -1,0 +1,225 @@
+:root {
+  --wls-sidebar-width: 312px;
+  --wls-bg: transparent;
+  --wls-panel: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  --wls-panel-hover: rgba(255, 255, 255, 0.16);
+  --wls-border: transparent;
+  --wls-text: var(--yt-spec-text-primary, #f1f1f1);
+  --wls-muted: var(--yt-spec-text-secondary, #aaa);
+  --wls-accent: var(--yt-spec-themed-blue, #3ea6ff);
+  --wls-success: #58c472;
+  --wls-error: #ff7070;
+}
+
+#wls-root {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: var(--wls-text);
+}
+
+.wls-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 4px 0 0;
+  background: var(--wls-bg);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.wls-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px 0;
+  border-top: 0;
+}
+
+#wls-root[data-mount-mode="inline"] .wls-shell {
+  width: 100%;
+}
+
+#wls-root[data-mount-mode="inline"] {
+  align-self: flex-start;
+}
+
+#wls-root[data-mount-mode="inline"] .wls-playlists {
+  max-height: min(46vh, 560px);
+}
+
+#wls-root[data-mount-mode="fallback"] {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: min(var(--wls-sidebar-width), calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  z-index: 2200;
+  margin-top: 0;
+}
+
+#wls-root[data-mount-mode="fallback"] .wls-shell {
+  display: flex;
+  max-height: calc(100vh - 32px);
+}
+
+#wls-root[data-mount-mode="fallback"] .wls-playlists {
+  max-height: calc(100vh - 220px);
+}
+
+.wls-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wls-header h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.wls-kicker {
+  margin: 0;
+  color: var(--wls-accent);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.wls-refresh {
+  border: 0;
+  background: var(--wls-panel);
+  color: var(--wls-text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wls-refresh:hover {
+  background: var(--wls-panel-hover);
+}
+
+.wls-status {
+  margin: 0;
+  color: var(--wls-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 0;
+}
+
+.wls-status[data-tone="success"] {
+  color: var(--wls-success);
+}
+
+.wls-status[data-tone="error"] {
+  color: var(--wls-error);
+}
+
+.wls-playlists {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 0;
+}
+
+.wls-playlist {
+  width: 100%;
+  border: 0;
+  background: var(--wls-panel);
+  color: var(--wls-text);
+  border-radius: 16px;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.wls-playlist:hover,
+.wls-playlist[data-drag-state="over"] {
+  background: var(--wls-panel-hover);
+}
+
+.wls-playlist[data-drag-state="over"] {
+  color: #ffffff;
+}
+
+.wls-playlist-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.wls-empty {
+  margin: 0;
+  color: var(--wls-muted);
+  font-size: 13px;
+}
+
+ytd-playlist-video-renderer[draggable="true"] {
+  position: relative;
+  cursor: grab;
+}
+
+ytd-playlist-video-renderer[data-wls-dragging="true"] {
+  opacity: 0.45;
+}
+
+ytd-playlist-video-renderer[data-wls-state="moving"] {
+  outline: 2px solid rgba(255, 139, 61, 0.7);
+  outline-offset: 4px;
+}
+
+ytd-playlist-video-renderer[data-wls-state="failed_add"],
+ytd-playlist-video-renderer[data-wls-state="failed_remove"] {
+  outline: 2px solid rgba(255, 107, 107, 0.68);
+  outline-offset: 4px;
+}
+
+.wls-row-badge {
+  position: absolute;
+  top: 8px;
+  right: 52px;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(32, 32, 32, 0.92);
+  border: 1px solid var(--wls-border);
+  color: var(--wls-text);
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wls-row-retry {
+  position: absolute;
+  top: 42px;
+  right: 52px;
+  z-index: 2;
+  border: 1px solid rgba(255, 107, 107, 0.48);
+  background: rgba(42, 22, 24, 0.92);
+  color: var(--wls-text);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (max-width: 1280px) {
+  #wls-root[data-mount-mode="fallback"] {
+    width: min(264px, calc(100vw - 24px));
+    top: 12px;
+    left: 12px;
+    max-height: calc(100vh - 24px);
+  }
+}
